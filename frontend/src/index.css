@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #111312;
+    --bg-secondary: #191C19;
+    --bg-surface: #20231F;
+    --text-primary: #EAE6DA;
+    --text-secondary: #96998F;
+    --accent-lime: #C5F36B;
+    --accent-orange: #D97845;
+    --accent-coral: #E36D63;
+    --border-color: #353932;
+  }
+
+  body {
+    background-color: #111312;
+    color: #EAE6DA;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom terminal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111312;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353932;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #464C42;
+}
+
+/* Grid background pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(53, 57, 50, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(53, 57, 50, 0.25) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(197, 243, 107, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
