@@ -14,6 +14,8 @@ if ROOT_DIR not in sys.path:
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -43,6 +45,13 @@ app.add_middleware(
 # Include API Router
 app.include_router(api_router)
 
+# Mount Frontend Static Assets
+DIST_DIR = os.path.join(ROOT_DIR, "frontend", "dist")
+ASSETS_DIR = os.path.join(DIST_DIR, "assets")
+
+if os.path.exists(ASSETS_DIR):
+    app.mount("/assets", StaticFiles(directory=ASSETS_DIR), name="assets")
+
 @app.on_event("startup")
 def startup_event():
     print("=" * 70)
@@ -50,7 +59,24 @@ def startup_event():
     print(f"  Database Mode: {db_manager.mode}")
     print(f"  Active Dataset: {fraud_service.active_dataset_name}")
     print(f"  Loaded Records: {len(fraud_service.current_dataframe) if fraud_service.current_dataframe is not None else 0}")
+    print(f"  Frontend Dist Available: {os.path.exists(DIST_DIR)}")
     print("=" * 70)
+
+# SPA fallback: serve frontend index.html for all non-API paths
+@app.get("/{full_path:path}")
+async def serve_spa(full_path: str):
+    index_file = os.path.join(DIST_DIR, "index.html")
+    file_path = os.path.join(DIST_DIR, full_path)
+    if full_path and os.path.isfile(file_path):
+        return FileResponse(file_path)
+    if os.path.exists(index_file):
+        return FileResponse(index_file)
+    return {
+        "status": "ONLINE",
+        "platform": "BLACKLEDGER Financial Intelligence Platform",
+        "interactive_docs": "/docs",
+        "api_health": "/api/health"
+    }
 
 if __name__ == "__main__":
     import uvicorn
